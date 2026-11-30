@@ -1,0 +1,44 @@
+﻿@model IEnumerable<ABCRetailers.Models.Order>
+
+<h2 class="page-title">All Orders</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>OrderId</th>
+            <th>User</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Total</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var o in Model)
+        {
+            <tr>
+                <td>@o.OrderId</td>
+                <td>@o.UserId</td>
+                <td>@o.OrderDate.ToString("yyyy-MM-dd")</td>
+                <td>@o.Status</td>
+                <td>R @o.Total</td>
+
+                <td>
+                    <a href="/Order/Details/@o.OrderId" class="btn btn-primary btn-sm">View</a>
+
+                    <form method="post" action="/Order/UpdateStatus" style="display:inline;">
+                        <input type="hidden" name="id" value="@o.OrderId" />
+                        <select name="status" class="form-select form-select-sm" style="width:130px;">
+                            <option>Pending</option>
+                            <option>Processing</option>
+                            <option>Completed</option>
+                            <option>Cancelled</option>
+                        </select>
+                        <button class="btn btn-success btn-sm">Update</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,22 @@
+﻿@model IEnumerable<ABCRetailers.Models.AppUser>
+
+<h2 class="page-title">Customers</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Role</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.Username</td>
+                <td>@u.Role</td>
+            </tr>
+        }
+    </tbody>
+</table>

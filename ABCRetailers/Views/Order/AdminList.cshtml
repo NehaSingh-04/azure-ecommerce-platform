@@ -1,0 +1,38 @@
+﻿@model List<ABCRetailers.Models.Order>
+
+<h2>All Orders</h2>
+
+@if (Model == null || !Model.Any())
+{
+    <p>No orders found.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>User ID</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Total</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var o in Model)
+            {
+                <tr>
+                    <td>@o.OrderId</td>
+                    <td>@o.UserId</td>
+                    <td>@o.OrderDate</td>
+                    <td>@o.Status</td>
+                    <td>R @o.TotalPrice</td>
+                    <td>
+                        <a class="btn btn-primary btn-sm" href="/Order/Details/@o.OrderId">View</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

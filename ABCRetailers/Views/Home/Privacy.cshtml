@@ -1,0 +1,80 @@
+﻿@{
+    ViewData["Title"] = "Privacy Policy";
+}
+
+<h1 class="mb-4">
+    <i class="fas fa-user-shield"></i> @ViewData["Title"]
+</h1>
+
+<p>
+    ABC Retailers is committed to protecting your privacy and ensuring that your personal
+    information is handled securely and responsibly. This Privacy Policy explains how we collect,
+    use, store, and protect customer and administrator data when interacting with our online
+    shopping platform.
+</p>
+
+<h2>Information We Collect</h2>
+<p>
+    We may collect the following categories of personal information:
+</p>
+<ul>
+    <li><strong>Account Information:</strong> Username, password (encrypted), and role (Customer or Admin).</li>
+    <li><strong>Order Information:</strong> Items purchased, quantities, order totals, timestamps, and status updates.</li>
+    <li><strong>Device & Usage Data:</strong> Pages visited and general browsing activity (non-personal analytics).</li>
+</ul>
+
+<h2>How We Use Your Information</h2>
+<p>
+    Your information is used strictly for operational and service-related purposes. This includes:
+</p>
+<ol>
+    <li><strong>Order Processing:</strong> To create, manage, and complete customer orders.</li>
+    <li><strong>Account Verification:</strong> To authenticate login sessions and ensure secure access.</li>
+    <li><strong>Customer Communication:</strong> To send transactional updates such as order confirmations and status changes.</li>
+    <li><strong>Service Improvement:</strong> To analyse user behaviour and enhance platform performance.</li>
+    <li><strong>Security & Fraud Prevention:</strong> To detect and prevent unauthorised access or misuse.</li>
+</ol>
+
+<h2>How We Store and Protect Your Data</h2>
+<p>
+    All user and order information is securely stored in an Azure SQL Database. Data protection
+    measures include:
+</p>
+<ul>
+    <li>Encrypted connections (HTTPS and encrypted SQL connections).</li>
+    <li>Role-based access to ensure only authorised administrators can manage records.</li>
+    <li>Session-based authentication to prevent unauthorised access.</li>
+    <li>Strict data retention and deletion controls for sensitive information.</li>
+</ul>
+
+<h2>Sharing Your Information</h2>
+<p>
+    ABC Retailers does <strong>not</strong> sell, rent, or disclose personal information to third parties.
+    Information is shared only when required to:
+</p>
+<ul>
+    <li>Provide core system functionality (internal operations only), or</li>
+    <li>Comply with legal or regulatory requirements.</li>
+</ul>
+
+<h2>Your Rights</h2>
+<p>
+    As a user of our platform, you have the right to:
+</p>
+<ul>
+    <li>Access your stored personal information.</li>
+    <li>Request updates or corrections to your account.</li>
+    <li>Delete your account and associated data where legally permissible.</li>
+</ul>
+
+<h2>Contact Us</h2>
+<p>
+    If you have any questions or concerns about this Privacy Policy, please contact our support team
+    through the <a asp-controller="Home" asp-action="Contact">Contact page</a>.
+</p>
+
+<hr />
+
+<p class="text-muted small">
+    Last updated: @DateTime.UtcNow.ToString("MMMM yyyy")
+</p>

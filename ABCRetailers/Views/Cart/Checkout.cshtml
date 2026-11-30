@@ -1,0 +1,50 @@
+﻿@model ABCRetailers.Models.Cart
+
+<h2 class="page-title">Checkout</h2>
+
+@if (Model.Items == null || !Model.Items.Any())
+{
+    <p>Your cart is empty.</p>
+    <a href="/Home/Index" class="btn btn-primary">Browse Products</a>
+}
+else
+{
+    <div class="card p-3 mb-3">
+        <h4>Order Summary</h4>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Unit Price</th>
+                    <th>Line Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    decimal total = 0;
+                }
+                @foreach (var i in Model.Items)
+                {
+                    var name = i.Product != null ? i.Product.ProductName : "Unknown";
+                    var line = i.Quantity * i.UnitPrice;
+                    total += line;
+
+                    <tr>
+                        <td>@name</td>
+                        <td>@i.Quantity</td>
+                        <td>R @i.UnitPrice.ToString("0.00")</td>
+                        <td>R @line.ToString("0.00")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <h4>Total: R @total.ToString("0.00")</h4>
+    </div>
+
+    <form method="post" asp-action="ConfirmCheckout" asp-controller="Cart">
+        <button type="submit" class="btn btn-success">Confirm Order</button>
+        <a href="/Cart" class="btn btn-secondary">Back to Cart</a>
+    </form>
+}

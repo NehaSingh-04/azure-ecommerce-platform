@@ -1,0 +1,14 @@
+﻿@model ABCRetailers.Models.Product
+
+<h2 class="page-title">Delete Product</h2>
+
+<div class="alert alert-danger">
+    Are you sure you want to delete <strong>@Model.ProductName</strong>?
+</div>
+
+<form method="post">
+    <input type="hidden" asp-for="ProductId" />
+
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+</form>

@@ -1,0 +1,35 @@
+﻿@{
+    ViewBag.Title = "Customer Dashboard";
+}
+
+<h2 class="page-title">Welcome to ABC Retailers</h2>
+
+<div class="card p-4 mb-3">
+    <p>Use the links below to manage your shopping experience.</p>
+</div>
+
+<div class="row g-3">
+
+    <div class="col-md-4">
+        <!-- Browse products (HomeController Index) -->
+        <a href="/Home/Index" class="btn btn-primary w-100">Browse Products</a>
+    </div>
+
+    <div class="col-md-4">
+        <!-- My orders (OrderController → MyOrders) -->
+        <a href="/Order/MyOrders" class="btn btn-secondary w-100">My Orders</a>
+    </div>
+
+    <div class="col-md-4">
+        <!-- Shopping cart -->
+        <a href="/Cart" class="btn btn-outline-primary w-100">My Cart</a>
+    </div>
+
+</div>
+
+<div class="row g-3 mt-4">
+    <div class="col-md-4">
+        <!-- Upload proof of payment -->
+        <a href="/Upload" class="btn btn-warning w-100">Upload Proof of Payment</a>
+    </div>
+</div>

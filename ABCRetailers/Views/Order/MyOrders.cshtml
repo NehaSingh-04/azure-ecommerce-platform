@@ -1,0 +1,41 @@
+﻿@model IEnumerable<ABCRetailers.Models.Order>
+
+<h2 class="page-title">My Orders</h2>
+
+@if (!Model.Any())
+{
+    <p>You have no orders yet.</p>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Order #</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Total</th>
+                <th style="width:220px;"></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var o in Model)
+            {
+                <tr>
+                    <td>@o.OrderId</td>
+                    <td>@o.OrderDate.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@o.Status</td>
+                    <td>R @o.Total.ToString("0.00")</td>
+
+                    <td>
+                        <a href="/Order/Details/@o.OrderId" class="btn btn-sm btn-primary">Details</a>
+
+                        <!-- New: Upload for this order -->
+                        <a href="/Upload" class="btn btn-sm btn-warning ms-2">Upload Proof</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

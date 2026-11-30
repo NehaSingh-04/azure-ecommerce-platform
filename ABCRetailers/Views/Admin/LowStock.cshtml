@@ -1,0 +1,30 @@
+﻿@model IEnumerable<ABCRetailers.Models.Product>
+
+<h2 class="page-title">Low Stock Alerts</h2>
+
+@if (!Model.Any())
+{
+    <p>All products have sufficient stock.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Stock</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.ProductName</td>
+                    <td>@p.Description </td>
+                    <td class="text-danger fw-bold">@p.StockAvailable</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

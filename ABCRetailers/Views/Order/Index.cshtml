@@ -1,0 +1,53 @@
+﻿@model IEnumerable<ABCRetailers.Models.Order>
+
+<h2 class="page-title">All Orders</h2>
+
+@if (!Model.Any())
+{
+    <p>No orders found.</p>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Order #</th>
+                <th>User</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Total</th>
+                <th style="width:260px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var o in Model)
+            {
+                <tr>
+                    <td>@o.OrderId</td>
+                    <td>@o.UserId</td>
+                    <td>@o.OrderDate.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@o.Status</td>
+                    <td>R @o.Total.ToString("0.00")</td>
+                    <td>
+                        <a href="/Order/Details/@o.OrderId" class="btn btn-sm btn-primary">Details</a>
+
+                        <form method="post" action="/Order/UpdateStatus" style="display:inline-block;">
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden" name="id" value="@o.OrderId" />
+
+                            <select name="status" class="form-select form-select-sm d-inline-block" style="width:140px;">
+                                <option value="Pending" selected="@(o.Status == "Pending")">Pending</option>
+                                <option value="Processing" selected="@(o.Status == "Processing")">Processing</option>
+                                <option value="Completed" selected="@(o.Status == "Completed")">Completed</option>
+                                <option value="Cancelled" selected="@(o.Status == "Cancelled")">Cancelled</option>
+                            </select>
+
+                            <button type="submit" class="btn btn-sm btn-success">Update</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

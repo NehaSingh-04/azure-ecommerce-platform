@@ -1,0 +1,51 @@
+﻿@using ABCRetailers.Models
+@{
+    ViewData["Title"] = "Welcome";
+    var featured = ViewBag.FeaturedProducts as IEnumerable<Product>;
+}
+
+<div class="home-hero">
+    <div class="hero-content text-center">
+        <h1 class="hero-title">Your Modern Retail Experience</h1>
+        <p class="hero-subtitle">
+            Shop electronics, accessories, lifestyle products and more — in a clean, fast interface.
+        </p>
+
+        <a asp-controller="Product" asp-action="Index"
+           class="btn btn-outline-light btn-lg mt-3 px-4">
+            Browse Products
+        </a>
+    </div>
+</div>
+
+
+@if (featured != null && featured.Any())
+{
+    <div class="mt-4 mb-4">
+        <h2 class="section-title">Popular Products</h2>
+
+        <div class="row g-4">
+            @foreach (var product in featured)
+            {
+                <div class="col-md-4">
+                    <div class="masonry-card">
+                        @if (!string.IsNullOrEmpty(product.ImageUrl))
+                        {
+                            <img src="@product.ImageUrl" alt="@product.ProductName" class="masonry-img" />
+                        }
+                        <div class="masonry-info">
+                            <h4>@product.ProductName</h4>
+                            @if (!string.IsNullOrEmpty(product.Description))
+                            {
+                                <small>@product.Description</small>
+                            }
+                            <div class="mt-2">
+                                <span class="price">R @product.Price.ToString("0.00")</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}

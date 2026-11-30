@@ -1,0 +1,54 @@
+﻿@model ABCRetailers.Models.ViewModels.DashboardViewModel
+
+<h2 class="page-title">Admin Dashboard</h2>
+
+<div class="dashboard-grid">
+
+    <a href="/Order/Index" class="dash-card link-card">
+        <div class="dash-card-title">Total Orders</div>
+        <div class="dash-card-value">@Model.TotalOrders</div>
+    </a>
+
+    <a href="/Order/Index?status=Pending" class="dash-card link-card">
+        <div class="dash-card-title">Pending</div>
+        <div class="dash-card-value">@Model.PendingOrders</div>
+    </a>
+
+    <a href="/Order/Index?status=Processing" class="dash-card link-card">
+        <div class="dash-card-title">Processing</div>
+        <div class="dash-card-value">@Model.ProcessingOrders</div>
+    </a>
+
+    <a href="/Order/Index?status=Completed" class="dash-card link-card">
+        <div class="dash-card-title">Completed</div>
+        <div class="dash-card-value">@Model.CompletedOrders</div>
+    </a>
+
+    <a href="/Order/Index?status=Cancelled" class="dash-card link-card">
+        <div class="dash-card-title">Cancelled</div>
+        <div class="dash-card-value">@Model.CancelledOrders</div>
+    </a>
+
+    <a href="/Order/Index?filter=today" class="dash-card link-card">
+        <div class="dash-card-title">Today's Orders</div>
+        <div class="dash-card-value">@Model.TodaysOrders</div>
+    </a>
+
+    <a href="/Admin/Revenue" class="dash-card link-card">
+        <div class="dash-card-title">Total Revenue</div>
+        <div class="dash-card-value">R @Model.TotalRevenue.ToString("0.00")</div>
+    </a>
+
+</div>
+
+<style>
+    .link-card {
+        text-decoration: none;
+        color: inherit;
+    }
+
+        .link-card:hover {
+            transform: scale(1.03);
+            transition: 0.2s;
+        }
+</style>

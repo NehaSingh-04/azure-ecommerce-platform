@@ -1,0 +1,48 @@
+﻿@model IEnumerable<ABCRetailers.Models.Product>
+
+<h2 class="page-title">Manage Products</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>
+                    <img src="@p.ImageUrl" width="70" />
+                </td>
+                <td>@p.ProductName</td>
+                <td>@p.Description</td>
+                <td>R @p.Price</td>
+                <td>@p.StockAvailable</td>
+
+                <td>
+                    <a href="/Admin/EditProduct/@p.ProductId"
+                       class="btn btn-sm btn-warning">Edit</a>
+
+                    <form method="post"
+                          action="/Admin/DeleteProduct/@p.ProductId"
+                          onsubmit="return confirm('Delete this product?');">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit"
+                                class="btn btn-danger btn-sm">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

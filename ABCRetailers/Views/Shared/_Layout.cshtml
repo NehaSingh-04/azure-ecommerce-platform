@@ -1,0 +1,96 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - ABCRetailers</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    @{
+        var ctx = HttpContextAccessor.HttpContext;
+        var role = ctx?.Session.GetString("Role");
+        var cartCount = ctx?.Session.GetInt32("CartCount") ?? 0;
+    }
+
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background:#0A3D2E;">
+        <div class="container">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">ABC Retailers</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Product" asp-action="Index">Products</a>
+                    </li>
+
+                    @if (role == "Admin")
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Order" asp-action="Dashboard">Admin</a>
+                        </li>
+                    }
+                </ul>
+
+                <ul class="navbar-nav ms-auto">
+                    @if (role == "Customer")
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link position-relative" asp-controller="Cart" asp-action="Index">
+                                Cart
+                                @if (cartCount > 0)
+                                {
+                                    <span class="badge bg-success ms-1">@cartCount</span>
+                                }
+                            </a>
+                        </li>
+                    }
+
+                    @if (string.IsNullOrEmpty(role))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Account" asp-action="Login">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Account" asp-action="Register">Register</a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Account" asp-action="Profile">@role</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Account" asp-action="Logout">Logout</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 mb-5">
+        @RenderBody()
+    </div>
+
+    <footer class="footer text-center text-light" style="background:#0A3D2E; padding:15px;">
+        © 2025 - ABCRetailers |
+        <a asp-controller="Home" asp-action="Privacy" class="text-light" style="text-decoration:none;">
+            Privacy Policy
+        </a>
+    </footer>
+
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

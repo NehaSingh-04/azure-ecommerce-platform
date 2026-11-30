@@ -1,0 +1,50 @@
+﻿@model ABCRetailers.Models.ViewModels.DashboardViewModel
+
+<h2 class="page-title">Admin Dashboard</h2>
+
+<div class="dashboard-grid">
+
+    <a class="dash-card" asp-controller="Order" asp-action="Index">
+        <div class="dash-card-title">Total Orders</div>
+        <div class="dash-card-value">@Model.TotalOrders</div>
+    </a>
+
+    <a class="dash-card" asp-controller="Order" asp-action="Index" asp-route-status="Pending">
+        <div class="dash-card-title">Pending</div>
+        <div class="dash-card-value">@Model.PendingOrders</div>
+    </a>
+
+    <a class="dash-card" asp-controller="Order" asp-action="Index" asp-route-status="Processing">
+        <div class="dash-card-title">Processing</div>
+        <div class="dash-card-value">@Model.ProcessingOrders</div>
+    </a>
+
+    <a class="dash-card" asp-controller="Order" asp-action="Index" asp-route-status="Completed">
+        <div class="dash-card-title">Completed</div>
+        <div class="dash-card-value">@Model.CompletedOrders</div>
+    </a>
+
+    <a class="dash-card" asp-controller="Order" asp-action="Index" asp-route-status="Cancelled">
+        <div class="dash-card-title">Cancelled</div>
+        <div class="dash-card-value">@Model.CancelledOrders</div>
+    </a>
+
+    <a class="dash-card" asp-controller="Order" asp-action="Index" asp-route-filter="today">
+        <div class="dash-card-title">Today's Orders</div>
+        <div class="dash-card-value">@Model.TodaysOrders</div>
+    </a>
+
+    <a class="dash-card" asp-controller="Order" asp-action="Index">
+        <div class="dash-card-title">Total Revenue</div>
+        <div class="dash-card-value">R @Model.TotalRevenue.ToString("0.00")</div>
+    </a>
+
+</div>
+
+<style>
+    .dashboard-grid a.dash-card {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+</style>
